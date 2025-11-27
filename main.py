@@ -1,3 +1,13 @@
+import psycopg2
+
+CONNECT_DB = {
+    'user': 'postgres',
+    'password': 'admin',
+    'host': 'localhost',
+    'port': '5432',
+    'database': 'tasks_app'
+}
+
 
 class Database:
 
@@ -35,3 +45,22 @@ class Database:
                                ('admin', 'adminovich'))
 
         print("База данных инициализирована.")
+
+    def execute(self, query, params=()):
+        with self.connect() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(query, params)
+                conn.commit()
+                return cursor.rowcount
+
+    def fetchall(self, query, params=()):
+        with self.connect() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(query, params)
+                return cursor.fetchall()
+
+    def fetchone(self, query, params=()):
+        with self.connect() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(query, params)
+                return cursor.fetchone()
